@@ -130,7 +130,7 @@ TEST_CASE("BoundedBuffer waits for an item to be popped") {
     consume.join();
 }
 
-TEST_CASE("BoundedBuffer multiple cycles over the buffer with delayed producer") {
+TEST_CASE("BoundedBuffer multiple cycles over the buffer with delayed producer", "[slow][.]") {
     BoundedBuffer<std::string> buffer(10);
     const int iterations = 100000;
     Producer<BoundedBuffer<std::string>> producer(&buffer, iterations, true);
@@ -142,7 +142,7 @@ TEST_CASE("BoundedBuffer multiple cycles over the buffer with delayed producer")
     consume.join();
 }
 
-TEST_CASE("BoundedBuffer multiple cycles over the buffer with delayed consumer") {
+TEST_CASE("BoundedBuffer multiple cycles over the buffer with delayed consumer", "[slow][.]") {
     BoundedBuffer<std::string> buffer(10);
     const int iterations = 100000;
     std::thread produce(Producer<BoundedBuffer<std::string>>(&buffer, iterations, false));

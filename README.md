@@ -139,7 +139,14 @@ Now you can run the unit tests
 ```
 make test
 ```
-or the [Ethereum EL Tests]
+
+The delayed BoundedBuffer tests are opt-in. Run both with
+```
+./build/silkworm/infra/silkworm_infra_test 'BoundedBuffer*[slow]'
+```
+Use `'BoundedBuffer*'` to run all BoundedBuffer tests, including the delayed cases.
+
+To run the [Ethereum EL Tests]
 ```
 cmd/test/ethereum
 ```
